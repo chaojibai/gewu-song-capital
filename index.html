@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b0c0d">
+  <meta name="theme-color" content="#ded8cb">
   <meta name="description" content="北宋东京·汴京：可拖动旋转、缩放，含清明上河图人物与马牛驴动态群像的宋代城市三维示意模型。">
   <title>北宋东京·汴京</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
-  color-scheme: dark;
-  --gallery-bg: #0b0c0d;
-  --gallery-focus: #d7b27a;
+  color-scheme: light;
+  --gallery-bg: #ded8cb;
+  --gallery-focus: #b07c3e;
 }
 
 * {
@@ -69,10 +69,10 @@ body {
   place-content: center;
   gap: 0.45rem;
   text-align: center;
-  color: #d8c7aa;
+  color: #5b4a35;
   background:
-    radial-gradient(52% 42% at 50% 42%, rgba(122, 78, 43, 0.16), transparent 72%),
-    #0b0c0d;
+    radial-gradient(52% 42% at 50% 42%, rgba(164, 128, 82, 0.10), transparent 72%),
+    #e4ddcf;
   letter-spacing: 0.16em;
   transition: opacity 0.35s ease;
 }
@@ -112,8 +112,8 @@ body {
 .gallery-vignette {
   z-index: 2;
   background:
-    radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.2) 74%, rgba(0, 0, 0, 0.58) 118%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.12), transparent 22%, transparent 76%, rgba(0, 0, 0, 0.2));
+    radial-gradient(ellipse at center, transparent 46%, rgba(60, 46, 30, 0.10) 76%, rgba(60, 46, 30, 0.30) 118%),
+    linear-gradient(180deg, rgba(60, 46, 30, 0.06), transparent 22%, transparent 78%, rgba(60, 46, 30, 0.10));
 }
 
 .song-paper {
@@ -7790,11 +7790,12 @@ return grp;
   }
 
   function makeSkyTexture() {
+    /* 浅米色天光：与地面色调接近，去掉暗雾后远处不露黑天、地平线不生硬。 */
     var c = document.createElement('canvas'); c.width = c.height = 512;
     var x = c.getContext('2d');
-    x.fillStyle = '#0b0c0d'; x.fillRect(0, 0, 512, 512);
+    x.fillStyle = '#ded8cb'; x.fillRect(0, 0, 512, 512);
     var g = x.createRadialGradient(256, 205, 20, 256, 240, 360);
-    g.addColorStop(0, '#28231c'); g.addColorStop(.42, '#181714'); g.addColorStop(1, '#0b0c0d');
+    g.addColorStop(0, '#f0e9da'); g.addColorStop(.42, '#e4ddcf'); g.addColorStop(1, '#d6d0c3');
     x.fillStyle = g; x.fillRect(0, 0, 512, 512);
     var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
   }
@@ -8540,9 +8541,9 @@ return grp;
 
       /* 藏掉引擎自带的实验室背景，只留灯光 */
       sc.children.slice().forEach(function (o) { if (o.isMesh) o.visible = false; });
-      /* 暗色展厅背景：暖色中心光 + 低对比雾，消除沙盘式地平线硬边 */
+      /* 明亮室外背景：浅米色天光与地面同调；按用户要求去掉暗雾，远景保持原色。 */
       sc.background = makeSkyTexture();
-      sc.fog = new T.Fog(0x111210, 130, 470);
+      sc.fog = null;
       var dirs = [], hemi = null;
       sc.traverse(function (o) {
         if (o.isDirectionalLight) dirs.push(o);
