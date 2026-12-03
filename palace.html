@@ -1679,6 +1679,8 @@ renderer.domElement.setAttribute('aria-hidden', 'true');
 sceneHost.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
+window.__palaceCamera = camera;
+window.__palaceControls = controls;
 controls.target.set(0, 5.1, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.055;
