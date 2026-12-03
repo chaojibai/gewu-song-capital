@@ -6,7 +6,8 @@
 
 > 上图为场景实录（GIF 预览，画面在动）；**点击画面观看完整演示视频**（1920×1080，48 秒）。
 
-- **在线体验**：<https://chaojibai.github.io/gewu-song-capital/>
+- **在线体验（全城）**：<https://chaojibai.github.io/gewu-song-capital/>
+- **宋构 · 一座宋殿**：<https://chaojibai.github.io/gewu-song-capital/palace.html>（同一仓库托管的宋代宫殿单殿精模）
 - **完整视频**：<https://chaojibai.github.io/gewu-song-capital/demo.mp4>（48 秒，1080p）
 
 ![页面类型](https://img.shields.io/badge/three.js-WebGL-0b7285) ![交付形态](https://img.shields.io/badge/single--file-offline-2f9e44) ![模型性质](https://img.shields.io/badge/%E7%A4%BA%E6%84%8F%E5%A4%8D%E5%8E%9F-%E9%9D%9E%E8%80%83%E5%8F%A4%E5%AE%9E%E6%B5%8B-b5651d)
@@ -100,6 +101,12 @@
 - 建筑、墙体、道路、植物按材质合批；活动人物与船单独成组，避免破坏静态阴影缓存
 - 人群沿净距扫描过的路线行走，逐帧检查水面/房舍/土阜碰撞；桥面按拱高重算落脚高度
 - 音频全部由 Web Audio 现场合成，不引入音频文件
+
+## 附：宋构 · 一座宋殿
+
+[`palace.html`](palace.html) 是同一仓库托管的单殿精模：重檐歇山顶、朱红立柱、斗栱层叠、石台基与望柱栏杆、板门门钉、檐下悬灯。取宋代官式建筑（《营造法式》）的形制意象做示意搭建，可拖动旋转、滚轮缩放，单文件离线打开。
+
+> 与全城场景一样，这是形制示意模型，不是考古测绘；梁架、铺作与举折比例做了简化。
 
 ## 边界声明
 
