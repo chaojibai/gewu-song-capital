@@ -2,8 +2,12 @@
 
 依据《东京梦华录》《宋史》与张择端《清明上河图》复原的北宋汴京交互式 3D 场景，聚焦外城东南角一带的城垣、汴河、虹桥与市井人群。
 
+[![汴京东南角场景演示](preview.gif)](https://chaojibai.github.io/gewu-song-capital/demo.mp4)
+
+> 上图为场景实录（GIF 预览，画面在动）；**点击画面观看完整演示视频**（1920×1080，48 秒）。
+
 - **在线体验**：<https://chaojibai.github.io/gewu-song-capital/>
-- **演示视频**：[`demo.mp4`](demo.mp4)（1920×1080，48 秒）
+- **完整视频**：<https://chaojibai.github.io/gewu-song-capital/demo.mp4>（48 秒，1080p）
 
 ![页面类型](https://img.shields.io/badge/three.js-WebGL-0b7285) ![交付形态](https://img.shields.io/badge/single--file-offline-2f9e44) ![模型性质](https://img.shields.io/badge/%E7%A4%BA%E6%84%8F%E5%A4%8D%E5%8E%9F-%E9%9D%9E%E8%80%83%E5%8F%A4%E5%AE%9E%E6%B5%8B-b5651d)
 
