@@ -121,6 +121,34 @@
 
 `threejs` · `webgl` · `3d-reconstruction` · `song-dynasty` · `qingming-shanghe-tu` · `bianjing` · `kaifeng` · `chinese-architecture` · `digital-humanities` · `historical-visualization` · `procedural-audio` · `single-file`
 
+## English Summary
+
+A single-file, offline Three.js reconstruction of Bianjing (modern Kaifeng), the Northern Song capital, focused on the southeast corner depicted in Zhang Zeduan's *Along the River During the Qingming Festival* (c. 1100–1125).
+
+**What is inside**
+
+- Triple city walls (outer city, inner city, palace city), the Bian River and its water gates, an imperial axis avenue
+- A pierless timber arch "rainbow bridge", thatched farmhouses, earthen mounds with half-buried rocks, tea stalls, wine shops, a fire-watch tower and market signage
+- 200+ animated townsfolk, including peddlers, a donkey rider, an ox cart and boatmen, plus a procedural Web Audio score with distant street vendor calls
+- A separate single-hall Song palace model: [`palace.html`](https://chaojibai.github.io/gewu-song-capital/palace.html)
+
+**Sources**
+
+Primary texts: *Dongjing Meng Hua Lu* by Meng Yuanlao, *Song Shi* (Treatise on Geography and Waterways), *Bianjing Yiji Zhi* and modern archaeological surveys. Visual reference: the Palace Museum's *Qingming Shanghe Tu*, with details checked against published scholarship on Song clothing, bridges and market life. All geometry is a stylized reconstruction, **not** an archaeological survey.
+
+**Links**
+
+- Live scene: <https://chaojibai.github.io/gewu-song-capital/>
+- Palace model: <https://chaojibai.github.io/gewu-song-capital/palace.html>
+- Demo video: <https://chaojibai.github.io/gewu-song-capital/demo.mp4>
+
+**License**
+
+Text, 3D models, images and video are released under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike); original code is MIT. See [LICENSE](LICENSE) for the full text.
+
 ## 许可
 
-场景代码与模型用于学习、教学与文化交流；史料引文版权归原作者与出版机构。详见仓库 LICENSE（如未附，请视为保留所有权利，转载先联系作者）。
+- 3D 场景、模型、图片、视频与文字：**CC BY-NC-SA 4.0**（署名—非商业—相同方式共享），全文见 [LICENSE](LICENSE)
+- 本项目原创代码：**MIT License**
+- 内联的 Three.js：MIT License（© 2010–2023 three.js authors）
+- 史料引文版权归原作者与出版机构；本仓库仅用于学习、教学与文化交流
