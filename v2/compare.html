@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>北宋东京·汴京 — 新旧版本对比</title>
+<style>
+  :root{
+    --silk:#f2ead9; --silk-2:#e8dfcb; --ink:#2b2620; --ink-2:#5b5245; --ink-3:#8a7f6c;
+    --cinnabar:#a8362a; --gold:#b08a4a; --line:rgba(43,38,32,.16);
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--silk);color:var(--ink);font-family:var(--sans)}
+  body{background:
+    radial-gradient(70% 40% at 50% 0%,rgba(176,138,74,.10),transparent 70%),
+    linear-gradient(180deg,#f5eedd,#e9e0cd)}
+
+  header{padding:clamp(22px,4vw,48px) clamp(18px,5vw,72px) 14px;border-bottom:1px solid var(--line)}
+  .kicker{font:500 .78rem/1.2 var(--serif);letter-spacing:.34em;color:var(--cinnabar)}
+  h1{margin:10px 0 6px;font:600 clamp(1.8rem,4.4vw,3.1rem)/1.25 var(--serif);letter-spacing:.16em}
+  .lede{margin:0;max-width:68ch;font:400 .95rem/1.9 var(--serif);color:var(--ink-2)}
+  .tagline{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{padding:5px 11px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.35);
+       font:500 .76rem/1.4 var(--serif);letter-spacing:.08em;color:var(--ink-2)}
+
+  .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(18px,5vw,72px) 64px}
+  section{margin-top:40px}
+  h2{margin:0 0 4px;font:600 1.3rem/1.4 var(--serif);letter-spacing:.16em}
+  .sub{margin:0 0 20px;font:400 .85rem/1.8 var(--serif);color:var(--ink-3)}
+
+  /* 截图对比滑杆 */
+  .slider{position:relative;aspect-ratio:16/9;max-height:620px;overflow:hidden;
+          border:1px solid var(--line);background:#ddd5c3;box-shadow:0 12px 40px rgba(60,46,30,.14)}
+  .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .slider .after{clip-path:inset(0 0 0 50%)}
+  .slider .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cinnabar);
+                  box-shadow:0 0 0 1px rgba(255,255,255,.7);pointer-events:none}
+  .slider .handle::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--cinnabar);color:#fff;font:500 1.05rem/1 var(--sans);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .slider .lab{position:absolute;bottom:12px;padding:5px 11px;border-radius:2px;
+    font:600 .78rem/1 var(--serif);letter-spacing:.14em;background:rgba(242,234,217,.9);color:var(--ink)}
+  .slider .lab.l{left:12px} .slider .lab.r{right:12px}
+  .slider input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+  /* 指标表 */
+  .metrics{width:100%;border-collapse:collapse;background:rgba(255,255,255,.34);border:1px solid var(--line)}
+  .metrics th,.metrics td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;
+    font:400 .9rem/1.6 var(--serif)}
+  .metrics th{font-weight:600;letter-spacing:.1em;color:var(--ink-2);background:rgba(176,138,74,.10)}
+  .metrics td:nth-child(2){color:var(--ink-3)}
+  .metrics td:nth-child(3){font-weight:600;color:var(--cinnabar)}
+  .metrics tr:last-child td{border-bottom:0}
+
+  /* 双栏 iframe */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pane{border:1px solid var(--line);background:var(--silk-2);display:flex;flex-direction:column;min-width:0}
+  .pane .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+    border-bottom:1px solid var(--line);background:rgba(255,255,255,.4)}
+  .pane .bar b{font:600 .88rem/1.3 var(--serif);letter-spacing:.14em}
+  .pane .bar a{font:500 .76rem/1 var(--serif);color:var(--cinnabar);text-decoration:none;white-space:nowrap;
+    border:1px solid rgba(168,54,42,.4);padding:6px 10px;border-radius:2px}
+  .pane .bar a:hover{background:var(--cinnabar);color:#fff}
+  .pane iframe{width:100%;height:min(62vh,620px);border:0;display:block;background:#e6dfd0}
+  .pane .foot{padding:10px 14px;border-top:1px solid var(--line);
+    font:400 .78rem/1.7 var(--serif);color:var(--ink-3)}
+
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .note{border:1px solid var(--line);border-top:3px solid var(--gold);padding:16px 18px;
+        background:rgba(255,255,255,.36)}
+  .note h3{margin:0 0 6px;font:600 1rem/1.4 var(--serif);letter-spacing:.12em}
+  .note p{margin:0;font:400 .85rem/1.85 var(--serif);color:var(--ink-2)}
+  .note.p0{border-top-color:var(--cinnabar)}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    font:400 .8rem/1.8 var(--serif);color:var(--ink-3)}
+
+  @media(max-width:820px){
+    .dual{grid-template-columns:1fr}
+    .pane iframe{height:56vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">北宋東京 · 汴京</div>
+  <h1>新旧版本对比</h1>
+  <p class="lede">同一座城，两种呈现。原版保持不动；新版在视觉基调、光影、地面质感、场景细节、界面交互与性能上做了系统优化。下方先拖动画面分割线看截图对比，再并排打开两个可交互版本。</p>
+  <div class="tagline">
+    <span class="tag">同一仓库 · chaojibai/gewu-song-capital</span>
+    <span class="tag">原版 / v2 版 / 对比页</span>
+    <span class="tag">史料考据 · 清明上河图东南郊</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>一眼对比</h2>
+    <p class="sub">拖动中央分割线：左为原版，右为新版（东南角全景，同一机位 1920×1080）。</p>
+    <div class="slider" id="slider">
+      <img src="preview-old.jpg" alt="原版东南角全景">
+      <img class="after" id="afterImg" src="preview-new.jpg" alt="新版东南角全景">
+      <span class="lab l">原版</span><span class="lab r">新版</span>
+      <div class="handle" id="handle"></div>
+      <input type="range" id="range" min="0" max="100" value="50" aria-label="拖动对比新旧版本">
+    </div>
+  </section>
+
+  <section>
+    <h2>关键指标</h2>
+    <p class="sub">旧版为第 41 轮终态，新版为第 42 轮优化后；均在 1920×1080、chrome + d3d11 下实测。</p>
+    <table class="metrics">
+      <thead><tr><th>指标</th><th>原版</th><th>新版</th></tr></thead>
+      <tbody>
+        <tr><td>三角形总数</td><td>4,479,454</td><td>2,335,584（−47.8%）</td></tr>
+        <tr><td>总览机位 draw call</td><td>922</td><td>647（−29.8%）</td></tr>
+        <tr><td>加载耗时</td><td>24.2 s</td><td>8.8 s（−63.6%）</td></tr>
+        <tr><td>帧率</td><td>60 fps</td><td>60 / 60 / 58 / 60 fps</td></tr>
+        <tr><td>方向性阴影</td><td>无（被环境贴图顶掉）</td><td>全场生效</td></tr>
+        <tr><td>地面</td><td>纯色 + CAD 网格线</td><td>多倍频土地 + 细节层 + 接收阴影</td></tr>
+        <tr><td>天空与纵深</td><td>单色米灰</td><td>渐变天光 + 淡云 + 暖色轻雾</td></tr>
+        <tr><td>界面</td><td>无</td><td>宋式 HUD：8 章导览 / 10 热点 / 键盘操作</td></tr>
+        <tr><td>街巷细节</td><td>原有建筑与人群</td><td>新增炊烟、飞鸟、幌子、遮阳棚货摊</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>并排体验</h2>
+    <p class="sub">两个版本都是单文件离线 3D，加载约 9–24 秒；若同时卡顿，可先点上方按钮单独打开。</p>
+    <div class="dual">
+      <div class="pane">
+        <div class="bar"><b>原版 v1</b><a href="https://chaojibai.github.io/gewu-song-capital/" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <iframe id="oldFrame" title="原版北宋东京·汴京" loading="lazy"></iframe>
+        <div class="foot">第 41 轮终态 · 无 HUD · 无落影 · 448 万三角形。保留作为对照基线。</div>
+      </div>
+      <div class="pane">
+        <div class="bar"><b>新版 v2</b><a href="index.html" target="_blank" rel="noopener">单独打开 ↗</a></div>
+        <iframe src="index.html" title="新版北宋东京·汴京" loading="lazy"></iframe>
+        <div class="foot">第 42 轮优化 · 宋式 HUD · 全场阴影 · 234 万三角形 · 品牌字样已移除。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>改动要点</h2>
+    <div class="notes">
+      <div class="note p0"><h3>阴影为何消失</h3><p>three r147 对长度为 1 的采样器数组做全局纹理单元缓存，引擎的 PMREM 环境贴图把阴影贴图顶掉。新版关闭全局环境贴图，改用半球光与补光，并把东南郊纳入非对称阴影相机范围。</p></div>
+      <div class="note"><h3>地面与色彩</h3><p>删掉 CAD 网格线，换成 1024² 多倍频土地贴图与近景细节层；瓦面去塑料高光；全局设色统一走一条管线，朱红回到土朱、青灰瓦更沉稳。</p></div>
+      <div class="note"><h3>市井氛围</h3><p>新增四户炊烟、十四只盘旋飞鸟、六面题字幌子与六处遮阳棚货摊；水面波纹改为细碎短划，去掉条纹状高光带。</p></div>
+      <div class="note"><h3>交互与排版</h3><p>竖排标题、八章导览、十处可点击热点、章节考据出处、键盘 ←→/M/R/L/H、相机三次缓动、加载进度条，桌面与竖屏自适应。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    考据依据：《东京梦华录》《宋史·地理志/河渠志》《清明上河图》及东京城考古资料。画面为示意复原，比例非实测。<br>
+    两版均为单文件 HTML，可离线打开；本页仅作对照展示。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var r=document.getElementById('range'), after=document.getElementById('afterImg'), h=document.getElementById('handle');
+  function upd(){var v=r.value;after.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%';}
+  r.addEventListener('input',upd);upd();
+  /* 旧版 iframe 等用户展开时才加载，避免首屏同时跑两套 WebGL */
+  var oldFrame=document.getElementById('oldFrame');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !oldFrame.src){
+        oldFrame.src='https://chaojibai.github.io/gewu-song-capital/';
+        io.disconnect();
+      }
+    });
+  },{rootMargin:'120px'});
+  io.observe(oldFrame);
+})();
+</script>
+</body>
+</html>
