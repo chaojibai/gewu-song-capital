@@ -6,11 +6,20 @@
 
 > 上图为场景实录（GIF 预览，画面在动）；**点击画面观看完整演示视频**（1920×1080，48 秒）。
 
-- **在线体验（全城）**：<https://chaojibai.github.io/gewu-song-capital/>
+- **在线体验 · 原版（第 41 轮）**：<https://chaojibai.github.io/gewu-song-capital/>
+- **在线体验 · v2 优化版（第 42 轮）**：<https://chaojibai.github.io/gewu-song-capital/v2/index.html>
+- **新旧版本对比**：<https://chaojibai.github.io/gewu-song-capital/v2/compare.html>（拖动分割线看同机位差异 + 指标表 + 双栏并排体验）
 - **宋构 · 一座宋殿**：<https://chaojibai.github.io/gewu-song-capital/palace.html>（同一仓库托管的宋代宫殿单殿精模）
 - **完整视频**：<https://chaojibai.github.io/gewu-song-capital/demo.mp4>（48 秒，1080p）
 
+> 两版与对比页现均收纳在**本仓库**：原版为根目录 `index.html`（未改动），v2 版与对比页在 `v2/` 目录。
+> 旧链接 <https://chaojibai.github.io/gewu-song-capital-v2/> 保留为镜像，仍可打开 v2 版。
+
 ![页面类型](https://img.shields.io/badge/three.js-WebGL-0b7285) ![交付形态](https://img.shields.io/badge/single--file-offline-2f9e44) ![模型性质](https://img.shields.io/badge/%E7%A4%BA%E6%84%8F%E5%A4%8D%E5%8E%9F-%E9%9D%9E%E8%80%83%E5%8F%A4%E5%AE%9E%E6%B5%8B-b5651d)
+
+## 两个版本（v2 优化版）
+
+第 42 轮在**不改变主题与考据口径**的前提下做了系统优化：修复全场无阴影（根因是 three r147 的 `scene.environment` 顶掉阴影贴图）、地面重做、配光重平衡、天空与大气透视、全局设色、新增炊烟飞鸟幌子货摊、宋式 HUD 与键盘操作；同时把三角形从 448 万降到 234 万（−47.8%）、加载从 24.2 秒降到 8.8 秒。原版保持原样，便于对照。详见 [`v2/README.md`](v2/README.md)。
 
 ## 这是什么
 
